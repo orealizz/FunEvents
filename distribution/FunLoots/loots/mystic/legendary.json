@@ -1,0 +1,61 @@
+{
+  "lootId": "mystic/legendary",
+  "items": [
+    {
+      "type": "vanilla",
+      "item": "GOLDEN_APPLE",
+      "properties": {
+        "count": "1~15"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "ENDER_PEARL",
+      "properties": {
+        "count": "1~15"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "GOLD_INGOT",
+      "properties": {
+        "count": "1~15"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "EXPERIENCE_BOTTLE",
+      "properties": {
+        "count": "1~40"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "DIAMOND",
+      "properties": {
+        "count": "1~15"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "ANCIENT_DEBRIS",
+      "properties": {
+        "count": 1
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "NETHERITE_INGOT",
+      "properties": {
+        "count": 1
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "ENCHANTED_GOLDEN_APPLE",
+      "properties": {
+        "count": 1
+      }
+    }
+  ]
+}

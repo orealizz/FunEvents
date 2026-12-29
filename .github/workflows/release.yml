@@ -1,0 +1,59 @@
+name: Release
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funevents-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Зависимости
+        working-directory: .
+        run: |
+          mkdir -p .release-deps
+          cd .release-deps
+          for dep in FunLibrary-1.0.1 FunItems-1.0.0 FunLoots-1.0.0; do
+            url="https://github.com/orealizz/${dep%-*}/releases/download/v${dep#*-}"
+            curl -fsSL --retry 3 "$url/$dep.jar" -o "$dep.jar"
+            curl -fsSL --retry 3 "$url/$dep.jar.sha256" -o "$dep.jar.sha256"
+            sha256sum --check "$dep.jar.sha256"
+          done
+      - name: Сборка и тесты
+        run: |
+          ./gradlew --no-daemon clean build -PfunLibraryJar=.release-deps/FunLibrary-1.0.1.jar -PfunItemsJar=.release-deps/FunItems-1.0.0.jar -PfunLootsJar=.release-deps/FunLoots-1.0.0.jar
+          version=$(sed -nE 's/^version = "([^"]+)"[[:space:]]*$/\1/p' build.gradle.kts)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          cd build
+          zip -qr "FunEvents-$version.zip" plugins
+          cp "libs/FunEvents-$version.jar" .
+          for file in FunEvents-*.jar FunEvents-*.zip; do sha256sum "$file" > "$file.sha256"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FunEvents
+          path: build/FunEvents-*
+          if-no-files-found: error
+      - name: Публикация новой версии
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then exit 0; fi
+          gh release create "v$VERSION" build/FunEvents-* --target "$GITHUB_SHA" --title "FunEvents $VERSION" --notes "ZIP содержит плагин и таблицы FunLoots. Плагин будет дорабатываться."

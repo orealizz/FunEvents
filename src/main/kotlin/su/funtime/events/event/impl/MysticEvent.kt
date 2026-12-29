@@ -1,0 +1,52 @@
+package su.funtime.events.event.impl
+
+import su.funtime.library.text.TextFormatter
+import org.bukkit.*
+import su.funtime.events.configuration.*
+import su.funtime.events.event.*
+import su.funtime.events.event.chest.ChestManager
+import su.funtime.events.event.data.phase.EventPhase
+import su.funtime.events.event.location.LocationFinder
+import su.funtime.events.event.location.LocationBuffer
+import su.funtime.library.hook.HookManager
+
+class MysticEvent(context: EventContext, private val chests: ChestManager,
+                  hooks: HookManager, tier: LootSettings, private val buffer: LocationBuffer) : AbstractEvent(context) {
+    override val lootLabel = tier.label()
+    private var search: LocationFinder? = null
+    override val ready get() = search == null
+    val inventory = Bukkit.createInventory(null, (settings as MysticConfiguration).inventorySize, TextFormatter.miniMessage(settings.name))
+
+    init {
+        val loot = checkNotNull(hooks.funLoots?.takeIf { it.isReady() }?.generate(tier.table)) {
+            "Недоступна таблица FunLoots ${tier.table}"
+        }
+        check(loot.size in 1..inventory.size) { "Неверное количество предметов в ${tier.table}" }
+        val slots = (0 until inventory.size).shuffled()
+        loot.forEachIndexed { index, item -> inventory.setItem(slots[index], item) }
+    }
+
+    override fun onEnter(phase: EventPhase, now: Long) {
+        if (phase != EventPhase.CLOSED) return
+        if (summoner != null) place(requireNotNull(context.target))
+        else search = buffer.search(context.target, now)
+    }
+
+    override fun onTick(now: Long) {
+        val loc = search?.poll(now) ?: return
+        place(loc)
+        search = null
+    }
+
+    private fun place(loc: Location) {
+        chests.place(this, loc)
+        location = loc
+    }
+
+    override fun onStop() {
+        search?.cancel()
+        location?.let(chests::remove)
+        inventory.viewers.toList().forEach { it.closeInventory() }
+        inventory.clear()
+    }
+}

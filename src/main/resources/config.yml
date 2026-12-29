@@ -1,0 +1,33 @@
+hologram-provider: FancyHolograms
+max-active-events: 64
+scheduler:
+  enabled: true
+  time: 30m
+  pool: [MYSTIC]
+
+loot-tiers:
+  - tier: COMMON
+    name: Обычный
+    stars: 1
+    color: "<#DEAD91>"
+    table: mystic/common
+  - tier: SOLID
+    name: Солидный
+    stars: 2
+    color: "<#64EA66>"
+    table: mystic/solid
+  - tier: RICH
+    name: Богатый
+    stars: 3
+    color: "<#E65400>"
+    table: mystic/rich
+  - tier: ELITE
+    name: Элитный
+    stars: 4
+    color: "<#BB55FF>"
+    table: mystic/elite
+  - tier: LEGENDARY
+    name: Легендарный
+    stars: 5
+    color: "<gradient:#ADFF00:#FF7400>"
+    table: mystic/legendary

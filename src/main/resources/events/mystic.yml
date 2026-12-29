@@ -1,0 +1,61 @@
+name: Мистический сундук
+activator-identifier: mystic-loot1
+additional-activators: [mystic-loot3, mystic-loot5]
+loot-pool: [COMMON, SOLID, RICH, ELITE, LEGENDARY]
+inventory-size: 54
+bossbar-radius: 64
+hologram-height: 2.5
+location:
+  buffer-size: 4
+  parallel-loads: 2
+  max-height-difference: 1
+  world: world
+  min-x: -2500
+  max-x: 2500
+  min-z: -2500
+  max-z: 2500
+  biomes: []
+  forbidden-blocks: [WATER, LAVA, CACTUS, MAGMA_BLOCK, BEDROCK, OAK_LEAVES, BIRCH_LEAVES, SPRUCE_LEAVES]
+  max-attempts: 64
+  timeout: 30s
+states:
+  - phase: STARTING
+    duration: 3m
+    notification:
+      - "<gradient:#F33A7B:#001CFF> ╔═══╦═╦══╦═╦══╦══╦══╦══╗</gradient><white>"
+      - "<#F9406F> ║<white>"
+      - "<#FF4563> ║<#FFFFE6>     <#B300FF><obfuscated>|||</obfuscated><#FF4563>   [<name>]   <#B300FF><obfuscated>|||</obfuscated><white>"
+      - "<#FF4563> ║<#FFFFE6>   Появится уже через<#00CCFF> 3 минуты!<white>"
+      - "<#F9406F> ║<white>"
+      - "<gradient:#F33A7B:#001CFF> ╚═══╩═╩══╩═╩══╩══╩══╩══╝</gradient>"
+  - phase: CLOSED
+    duration: 1s
+  - phase: ACTIVATING
+    duration: 5m
+    bossbar: "<gold>Мистик откроется через <red><time> сек|RED|SEGMENTED_20"
+    hologram:
+      - "<#FF4563>[<name>]"
+      - "<#FFFFE6>До открытия: <#00CCFF><time> сек"
+    notification:
+      - "<gradient:#F33A7B:#001CFF> ╔═══╦═╦══╦═╦══╦══╦══╦══╗</gradient><white>"
+      - "<#F9406F> ║<white>"
+      - "<#FF4563> ║<#FFFFE6>     <#B300FF><obfuscated>|||</obfuscated><#FF4563>   [<name>]   <#B300FF><obfuscated>|||</obfuscated><white>"
+      - "<#FF4563> ║<#FFFFE6>   Уровень лута:<#F5E23D> <loot><white>"
+      - "<#FF4563> ║<#FFFFE6>   Появился на координатах<#00CCFF> <location><white>"
+      - "<#F9406F> ║<white>"
+      - "<gradient:#F33A7B:#001CFF> ╚═══╩═╩══╩═╩══╩══╩══╩══╝</gradient>"
+    player-notification:
+      - "<gradient:#F33A7B:#001CFF> ╔═══╦═╦══╦═╦══╦══╦══╦══╗</gradient><white>"
+      - "<#F9406F> ║<white>"
+      - "<#F9406F> ║<#FFFFE6>     <#B300FF><obfuscated>|||</obfuscated><#FF4563>   [<name>]   <#B300FF><obfuscated>|||</obfuscated><white>"
+      - "<#FF4563> ║<#FFFFE6>   Уровень лута:<#F5E23D> <loot><white>"
+      - "<#FF4563> ║<#FFFFE6>   Призван игроком:<#FF3399> <player><white>"
+      - "<#F9406F> ║<#FFFFE6>   Появился на координатах<#00CCFF> <location><white>"
+      - "<#F9406F> ║<white>"
+      - "<gradient:#F33A7B:#001CFF> ╚═══╩═╩══╩═╩══╩══╩══╩══╝</gradient>"
+  - phase: OPENED
+    duration: 90s
+    bossbar: "<gold>Мистик открыт. До удаления:<red> <time> сек|RED|SEGMENTED_20"
+    hologram:
+      - "<#FF4563>[<name>]"
+      - "<#FFFFE6>Открыт! До удаления: <#00CCFF><time> сек"

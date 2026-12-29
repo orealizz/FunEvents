@@ -1,0 +1,40 @@
+{
+  "lootId": "mystic/solid",
+  "items": [
+    {
+      "type": "vanilla",
+      "item": "GOLDEN_APPLE",
+      "properties": {
+        "count": "1~6"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "ENDER_PEARL",
+      "properties": {
+        "count": "1~6"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "GOLD_INGOT",
+      "properties": {
+        "count": "1~6"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "EXPERIENCE_BOTTLE",
+      "properties": {
+        "count": "1~16"
+      }
+    },
+    {
+      "type": "vanilla",
+      "item": "DIAMOND",
+      "properties": {
+        "count": "1~6"
+      }
+    }
+  ]
+}

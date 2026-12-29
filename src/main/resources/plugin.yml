@@ -1,0 +1,9 @@
+name: FunEvents
+version: '${version}'
+main: su.funtime.events.FunEvents
+api-version: '26.3'
+depend: [FunLibrary, FunItems, FunLoots]
+softdepend: [FancyHolograms, DecentHolograms]
+permissions:
+  funevents.admin:
+    default: op
