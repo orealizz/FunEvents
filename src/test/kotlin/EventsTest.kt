@@ -39,10 +39,15 @@ class EventsTest {
     @Test fun numbers() {
         val registry = EventRegistry<Int>()
         repeat(3) { registry.add("MYSTIC") { it } }
+        val before = registry.all()
         registry.remove("MYSTIC", 1)
+        assertEquals(listOf(1, 2, 3), before)
+        assertEquals(listOf(2, 3), registry.all())
         assertEquals(2, registry.get("MYSTIC"))
         assertEquals(1, registry.add("MYSTIC") { it })
         assertEquals(1, registry.add("VOTE") { it })
+        assertEquals(4, registry.size)
+        assertEquals(4, registry.all().size)
         assertEquals(3, registry.get("MYSTIC", 3))
     }
 
